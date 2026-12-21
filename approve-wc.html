@@ -26,7 +26,6 @@ di aplikasi wallet (atau scan/paste URI). Approve connect + tanda tangan Approve
 <textarea id="uri" readonly placeholder="WalletConnect URI muncul di sini"></textarea>
 <p>Hasil tanda tangan (envelope JSON) muncul di kotak ini:</p>
 <textarea id="out" readonly placeholder="Envelope muncul di sini setelah approve"></textarea>
-<script src="https://unpkg.com/@walletconnect/ethereum-provider@2.17.0/dist/index.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
 const AGENT="0x29B77C21B1d266bc6e16B96b79376d711e3a392A";
@@ -37,7 +36,11 @@ const st=document.getElementById('status'),out=document.getElementById('out'),ur
 document.getElementById('btn').onclick=async()=>{
  try{
   st.textContent='Menyiapkan WalletConnect...';
-  const EP=window["@walletconnect/ethereum-provider"].EthereumProvider;
+  let mod;
+  try{mod=await import('https://cdn.jsdelivr.net/npm/@walletconnect/ethereum-provider@2.17.0/+esm');}
+  catch(e1){mod=await import('https://esm.sh/@walletconnect/ethereum-provider@2.17.0');}
+  const EP=mod.EthereumProvider||(mod.default&&mod.default.EthereumProvider)||mod.default;
+  if(!EP||typeof EP.init!=='function')throw new Error('EthereumProvider.init tidak ditemukan di modul WalletConnect');
   const provider=await EP.init({projectId:PROJECT_ID,optionalChains:[1],
     showQrModal:false,
     methods:['eth_signTypedData_v4','personal_sign','eth_accounts','eth_chainId'],
@@ -46,9 +49,10 @@ document.getElementById('btn').onclick=async()=>{
   provider.on('display_uri',uri=>{
     uriBox.value=uri;
     document.getElementById('qr').innerHTML='';
-    new QRCode(document.getElementById('qr'),{text:uri,width:280,height:280,
+    if(window.QRCode){new QRCode(document.getElementById('qr'),{text:uri,width:280,height:280,
       correctLevel:QRCode.CorrectLevel.M});
-    st.textContent='QR siap. Screenshot QR ini, import di wallet kosong Arena, approve connect.';
+      st.textContent='QR siap. Screenshot QR ini, import di wallet kosong Arena, approve connect.';}
+    else st.textContent='URI siap di kotak bawah. Paste URI itu di wallet kosong Arena, approve connect.';
   });
   await provider.enable();
   const accts=await provider.request({method:'eth_accounts'});
