@@ -1,0 +1,22 @@
+{
+  "input_rows": 18,
+  "cleaned_rows": 9,
+  "rejected_rows": 9,
+  "fixes_applied": {
+    "email lowercased": 1,
+    "phone normalized to +62": 9,
+    "amount parsed to integer IDR": 6,
+    "status lowercased": 4,
+    "name/city title-cased": 2,
+    "date normalized to ISO": 4
+  },
+  "reject_reasons": {
+    "invalid email": 2,
+    "duplicate order_id": 1,
+    "invalid phone": 1,
+    "invalid date": 1,
+    "invalid total_idr": 2,
+    "unknown status": 1,
+    "missing required order_id/customer_name": 1
+  }
+}

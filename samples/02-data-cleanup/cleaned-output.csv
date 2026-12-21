@@ -1,0 +1,10 @@
+order_id,customer_name,email,phone,city,order_date,total_idr,status
+ORD-001,Budi Santoso,budi.santoso@gmail.com,+6281234567890,Jakarta,2026-12-01,150000,paid
+ORD-002,Siti Rahayu,siti.rahayu@yahoo.co.id,+6281398765432,Surabaya,2026-12-01,275000,paid
+ORD-003,Andi Wijaya,andi.wijaya@outlook.com,+6285711112222,Bandung,2026-12-02,1250000,shipped
+ORD-005,Rudi Hartono,rudi.h@gmail.com,+6282144445555,Medan,2026-12-03,75500,cancelled
+ORD-006,Maya Kusuma,maya.kusuma@gmail.com,+6285677778888,Yogyakarta,2026-12-03,320000,paid
+ORD-011,Bambang Sutrisno,bambang.s@gmail.com,+6281590901212,Jakarta,2026-12-05,1000000,delivered
+ORD-012,Lilis Suryani,lilis.suryani@gmail.com,+6281233445566,Bogor,2026-12-05,187500,paid
+ORD-013,Hendra Gunawan,hendra.g@gmail.com,+6287812345678,Tangerang,2026-12-06,89000,refunded
+ORD-016,Wulan Dari,wulan.dari@gmail.com,+6289613572468,Jakarta,2026-12-07,430000,shipped

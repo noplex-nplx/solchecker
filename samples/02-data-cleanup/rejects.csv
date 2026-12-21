@@ -1,0 +1,10 @@
+order_id,customer_name,email,phone,city,order_date,total_idr,status,source_line,reject_reason
+ORD-004,Dewi Lestari,dewi.lestari@gmail,0813-2222-3333,Semarang,2026-12-02,98000,pending,5,invalid email: 'dewi.lestari@gmail'
+ORD-002,Siti Rahayu,siti.rahayu@yahoo.co.id,+62 813 9876 5432,Surabaya,01/12/2026,275000,paid,7,duplicate order_id
+ORD-007,Joko Prasetyo,,0819-9999-0000,Solo,2026-12-04,150000,shipped,9,invalid email: ''
+ORD-008,Fitri Handayani,fitri.h@gmail.com,phone?,Makassar,2026-12-04,Rp 210.000,Pending,10,invalid phone: 'phone?'
+ORD-009,Agus Salim,agus.salim@gmail.com,0812-1212-3434,Palembang,2026-13-01,500000,paid,11,invalid date: '2026-13-01'
+ORD-010,Rina Amelia,rina.amelia@gmail.com,0838-5656-7878,Denpasar,2026-12-05,-45000,paid,12,invalid total_idr: '-45000'
+ORD-014,Nina Kartika,nina.kartika@gmail.com,0813-8765-4321,Bekasi,2026-12-06,640000,unknown_status,16,unknown status: 'unknown_status'
+ORD-015,Eko Purnomo,eko.purnomo@gmail.com,0852-2468-1357,Depok,2026-12-07,0,paid,17,invalid total_idr: '0'
+ORD-017,,no-name@gmail.com,0812-0000-1111,Jakarta,2026-12-08,120000,paid,19,missing required order_id/customer_name
