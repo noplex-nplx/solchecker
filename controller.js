@@ -1,6 +1,7 @@
-// F0lkz original battle.training controller (Armor, Season 2 public ladder).
-// Squad idea: two MBTs anchor the heavy centre point while two scouts take
-// the flanks; focus fire and objective rotation do the rest.
+// F0lkz original battle.training controller (Armor, Season 3 public ladder).
+// Squad idea: three MBTs hold the heavy centre point together at longer
+// fighting range, halting before each shot to avoid move dispersion;
+// focus fire and objective rotation do the rest.
 // Written from scratch for the PromotedBy bot bounty; not a starter copy.
 "use strict";
 
@@ -98,7 +99,7 @@ function distanceField(map, terrainSpeed, gx, gy) {
 
 globalThis.controller = {
   draft() {
-    return ["mbt", "mbt", "scout", "scout"];
+    return ["mbt", "mbt", "mbt"];
   },
 
   hello(h) {
@@ -343,7 +344,7 @@ globalThis.controller = {
           order.fire = [Math.round(aimX * FP), Math.round(aimY * FP)];
         }
         // Desired fighting range: MBT brawls at mid range, scout kites.
-        const wantRange = u.kind === "mbt" ? 20 : 15;
+        const wantRange = u.kind === "mbt" ? 24 : 15;
         const hpFrac = u.hp / u.maxHp;
         if (u.kind === "scout" && hpFrac < 0.35) {
           // Hurt scout falls back toward the heavy point.
@@ -358,6 +359,7 @@ globalThis.controller = {
         } else if (!insideObj && u.kind === "mbt" && d > maxRange * 0.9) {
           Object.assign(order, drive(u, obj.x, obj.y, objIdx, 0.8));
         }
+        if (u.kind === "mbt" && d <= maxRange && u.reload <= 14) order.throttle = 0;
         // Face the threat with front armor when roughly stationary.
         if (!order.throttle) {
           const want = angTo(p.x, p.y, target.x, target.y);
