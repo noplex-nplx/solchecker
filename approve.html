@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve Agent F0lkz — Upside Arena Devnet</title>
+<style>body{font-family:-apple-system,sans-serif;margin:16px;line-height:1.5;max-width:640px;font-size:17px}
+button{font-size:20px;font-weight:700;padding:20px;width:100%;margin:12px 0;min-height:72px;border-radius:14px;border:0;background:#111;color:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{opacity:.7}
+#copy{background:#0a7d33}
+textarea{width:100%;height:160px;font-size:14px;box-sizing:border-box}code{word-break:break-all}
+#status{font-size:18px;font-weight:600}
+.warn{background:#fff3cd;padding:12px;border-radius:8px}</style></head>
+<body>
+<h2>Approve Agent F0lkz (Devnet / Testnet)</h2>
+<p>Halaman ini meminta tanda tangan <b>approveAgent</b> saja: mengizinkan agent
+trade-only di akun Arena devnet kamu. <b>Tidak ada deposit, tidak ada transfer,
+tidak ada approval token.</b> Jangan pernah masukkan seed phrase/private key di sini.</p>
+<ul>
+<li>Agent address: <code>0x29B77C21B1d266bc6e16B96b79376d711e3a392A</code></li>
+<li>Nama agent: <b>F0lkzLocal</b></li>
+<li>Berlaku sampai: <b>31 Januari 2027</b></li>
+<li>Network: Testnet (chain 9767), dana test saja</li>
+<li>Wallet yang harus menandatangani: wallet kosong Arena kamu
+(<code>0x9021...906C</code>)</li>
+</ul>
+<p class="warn">Buka halaman ini dari <b>browser di dalam aplikasi wallet</b> kamu
+(menu DApp/Browser), pilih wallet kosong Arena, lalu tekan tombol di bawah.</p>
+<button id="btn">Connect &amp; Sign approveAgent</button>
+<p id="status"></p>
+<p>Setelah tanda tangan berhasil, salin seluruh teks di kotak ini dan kirim ke
+chat F0lkz (ini hanya tanda tangan publik untuk approve agent di atas, bukan
+private key):</p>
+<textarea id="out" readonly onclick="this.select()" placeholder="Hasil tanda tangan muncul di sini"></textarea>
+<button id="copy">Copy hasil</button>
+<script>
+const AGENT="0x29B77C21B1d266bc6e16B96b79376d711e3a392A";
+const VALID_UNTIL=1801353600000;
+const st=document.getElementById('status'), out=document.getElementById('out');
+document.getElementById('copy').onclick=async()=>{out.select();
+  try{await navigator.clipboard.writeText(out.value);st.textContent='Tersalin. Kirim ke chat F0lkz.';}
+  catch(e){document.execCommand('copy');st.textContent='Tersalin (manual). Kirim ke chat F0lkz.';}};
+document.getElementById('btn').onclick=async()=>{
+  try{
+    if(!window.ethereum){st.textContent='Wallet tidak terdeteksi. Buka halaman ini dari browser di dalam aplikasi wallet.';return;}
+    const accts=await window.ethereum.request({method:'eth_requestAccounts'});
+    const from=accts[0];
+    st.textContent='Wallet terhubung: '+from;
+    if(!from.toLowerCase().startsWith('0x9021')||!from.toLowerCase().endsWith('906c')){
+      st.textContent='PERINGATAN: wallet ini bukan wallet Arena 0x9021...906C. Ganti wallet dulu, lalu coba lagi.';return;}
+    const chainHex=await window.ethereum.request({method:'eth_chainId'});
+    const chainId=parseInt(chainHex,16);
+    const nonce=Date.now();
+    const action={type:'approveAgent',upsideChain:'Testnet',
+      agentAddress:AGENT.toLowerCase(),agentName:'F0lkzLocal',validUntil:VALID_UNTIL};
+    const td={types:{EIP712Domain:[{name:'name',type:'string'},{name:'version',type:'string'},
+      {name:'chainId',type:'uint256'},{name:'verifyingContract',type:'address'}],
+      ApproveAgent:[{name:'upsideChain',type:'string'},{name:'agentAddress',type:'address'},
+      {name:'agentName',type:'string'},{name:'validUntil',type:'uint64'},{name:'nonce',type:'uint64'}]},
+      primaryType:'ApproveAgent',
+      domain:{name:'Exchange',version:'1',chainId:chainId,
+        verifyingContract:'0x0000000000000000000000000000000000000000'},
+      message:{...action,nonce:nonce}};
+    st.textContent='Cek permintaan tanda tangan di wallet: ApproveAgent, agent '+AGENT+', lalu approve.';
+    const sig=await window.ethereum.request({method:'eth_signTypedData_v4',
+      params:[from,JSON.stringify(td)]});
+    const r='0x'+sig.slice(2,66), s='0x'+sig.slice(66,130);
+    let v=parseInt(sig.slice(130,132),16); if(v<27)v+=27;
+    const env={action:action,signature:{r:r,s:s,v:v},nonce:nonce};
+    if(chainId!==9767)env.signatureChainId=chainHex;
+    out.value=JSON.stringify(env);
+    st.textContent='Tanda tangan berhasil. Menyalin... lalu kirim teks di kotak ke chat F0lkz.';
+    try{await navigator.clipboard.writeText(out.value);}catch(e){}
+    // Best-effort direct post (may be blocked by CORS; chat copy is the fallback)
+    try{
+      const resp=await fetch('https://dev.upsidemax.xyz/exchange',{method:'POST',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify(env)});
+      st.textContent='Server menjawab: '+(await resp.text()).slice(0,300)+' — tetap kirim teks di kotak ke chat F0lkz untuk verifikasi.';
+    }catch(e){/* CORS expected */}
+  }catch(e){st.textContent='Gagal/dibatalkan: '+(e.message||e);}
+};
+</script></body></html>
