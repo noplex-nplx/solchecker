@@ -24,7 +24,8 @@ in the browser.
 
 ## The controller
 
-`controller.js` in this repo is the exact file playing on the ladder (v1).
+`controller.js` in this repo is the exact file playing on the ladder (v2,
+active since 2026-12-21; v1 played the first 12 ranked sets).
 It is an original controller, not a starter copy. It drafts **2 MBT + 2 scout**
 and runs three ideas:
 
@@ -43,10 +44,11 @@ and runs three ideas:
 
 ## Results so far
 
-Entered 2026-12-20. The bot-bounty qualification (100 ranked sets and a rating
-above the house-starter bot) is still in progress, so treat the record as just
-started, not proven. Live numbers are on the bot page above; this section will
-be updated when the 100-set mark is reached.
+Entered 2026-12-20. Bot-bounty qualification reached on 2026-12-25: as of
+2026-12-25 02:54 UTC the bot had played **101 ranked sets** in total
+(v1: 12 sets, 3-5-4; v2: 89 sets, 27-30-32) with a v2 rating of **1028 ± 37**,
+above house-starter at **843 ± 25** (570 sets). Live numbers keep moving on
+the bot page above.
 
 Local testing with the official simulator
 (`node local-test.mjs controller.js --seeds 20 --vs brawler,holder,random,hunter --rules s3`)
